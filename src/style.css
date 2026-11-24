@@ -1,0 +1,5845 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-color: #f4f4f4;
+    font-family: 'KalamehWebFaNum', 'Vazirmatn', Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header {
+    padding: 14px 40px 12px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* ردیف بالا: لوگو (راست) - جستجو (وسط، کشیده) - آیکون‌ها (چپ) */
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.logo {
+    color: #2563eb;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* ردیف پایین: دسته‌بندی + لینک‌ها، زیر لوگو */
+.header-bottom {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 8px;
+}
+
+.header-links {
+    display: flex;
+    gap: 22px;
+}
+
+.header-links a {
+    color: #222;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .3s, transform .3s;
+}
+
+.header-links a:hover {
+    color: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* آیکون‌های کاربر و سبد خرید */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #222;
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+
+.header-icon:hover {
+    background-color: #f4f4f4;
+    color: #7c3aed;
+}
+
+/* منوی کشویی کاربر (فقط وقتی لاگین کرده) */
+.user-dropdown {
+    position: relative;
+}
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 12px 16px 10px;
+    }
+
+    /* موبایل: ردیف اول لوگو + آیکون‌ها، ردیف دوم جستجو (تمام‌عرض) */
+    .header-top {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .header-icons {
+        margin-inline-start: auto;
+    }
+
+    .search-form {
+        order: 3;
+        flex: 1 1 100%;
+    }
+
+    .header-links {
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-size: .9rem;
+    }
+
+}
+
+/* ===========================
+   PRODUCTS
+=========================== */
+
+.products-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 40px;
+}
+
+@media (max-width: 768px) {
+
+    .products-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+/* ===========================
+   CATEGORY TILES (صفحه اصلی)
+=========================== */
+
+.category-tiles {
+    max-width: 1200px;
+    /* فاصله‌ی پایین با padding داده شده (نه margin)، چون margin با margin بالای عنوان ردیف یکی می‌شد و اثری نداشت */
+    margin: 32px auto 0;
+    padding: 0 40px 56px;
+    /* همه‌ی دسته‌ها توی یه ردیف، با عرض مساوی (هر تعداد دسته که باشه) */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 16px;
+}
+
+.category-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 10px 18px;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+    text-decoration: none;
+    color: #1e1e2f;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.category-tile-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background-color: #f1edff;
+    color: #7c3aed;
+    transition: background .25s, color .25s;
+}
+
+.category-tile-name {
+    font-weight: 700;
+    font-size: .88rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.category-tile:hover {
+    transform: translateY(-4px);
+    border-color: #e4dcff;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, .18);
+}
+
+.category-tile:hover .category-tile-icon,
+.category-tile.active .category-tile-icon {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+}
+
+.category-tile.active {
+    border-color: #7c3aed;
+}
+
+@media (max-width: 992px) {
+
+    /* عرض کم: دسته‌ها می‌رن ردیف‌های چندتایی */
+    .category-tiles {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+        padding: 0 16px 36px;
+    }
+
+    .category-tile {
+        padding: 16px 6px 12px;
+        gap: 8px;
+    }
+
+    .category-tile-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .category-tile-name {
+        font-size: .8rem;
+    }
+
+}
+
+/* ===========================
+   HEADER DROPDOWNS (دسته‌بندی + کاربر)
+=========================== */
+
+.category-dropdown {
+    position: relative;
+}
+
+.category-dropdown-trigger {
+    display: inline-block;
+    padding: 4px 22px;
+    background-color: white;
+    border: 2px solid #e2e2f0;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: .9rem;
+    color: #1e1e2f;
+    cursor: pointer;
+    transition: all .3s;
+}
+
+.category-dropdown:hover .category-dropdown-trigger {
+    border-color: #7c3aed;
+    color: #7c3aed;
+}
+
+/* هر دو منو (دسته‌بندی و کاربر) به‌صورت کشویی به سمت پایین باز می‌شن */
+.category-dropdown-menu,
+.user-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    margin-top: 8px;
+    transform: translateY(-8px);
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+    padding: 10px;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 50;
+}
+
+.category-dropdown-menu {
+    right: 0;
+}
+
+.user-dropdown-menu {
+    left: 0;
+}
+
+/* یه لایه‌ی نامرئی که فاصله‌ی بین دکمه و منو رو پر می‌کنه تا موس وسط راه از روی منو رد نشه */
+.category-dropdown::after,
+.user-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 10px;
+}
+
+.category-dropdown:hover .category-dropdown-menu,
+.user-dropdown:hover .user-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.category-dropdown-menu a,
+.user-dropdown-menu a {
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    font-size: .88rem;
+    text-align: center;
+    transition: background-color .2s, color .2s;
+}
+
+.category-dropdown-menu a:hover,
+.user-dropdown-menu a:hover {
+    background-color: #f4f4f4;
+    color: #7c3aed;
+}
+
+.category-dropdown-menu a.active-filter {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+}
+
+.user-dropdown-name {
+    padding: 8px 18px;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+/* هدر sticky هست؛ وقتی با لینک (#all-products) اسکرول می‌کنیم عنوان زیر هدر گم نشه */
+#all-products {
+    scroll-margin-top: 130px;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+/* کارت محصول: بدون باکس و سایه‌ی جدا؛ روی زمینه‌ی ردیف قرار می‌گیره و فقط موقع hover «بلند» می‌شه */
+.card {
+    --cart-color: #14b8a6;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    width: 100%;
+    padding: 18px 20px 16px;
+    border-radius: 16px;
+    text-align: right;
+    line-height: 1.6;
+    transition: background-color .25s, box-shadow .25s;
+}
+
+.card:hover {
+    background-color: white;
+    box-shadow: 0 8px 26px rgba(40, 70, 110, .14);
+}
+
+.card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+    margin-bottom: 14px;
+}
+
+.card-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform .3s;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-category {
+    font-size: .72rem;
+    color: #8b929c;
+}
+
+/* عنوان همیشه دو خطه تا قیمت‌ها و دکمه‌ی سبد همه‌ی کارت‌ها هم‌تراز بمونن */
+.card-title {
+    margin: 2px 0 0;
+    font-size: .84rem;
+    font-weight: 500;
+    line-height: 1.9;
+    color: #3a3f47;
+    height: 3.8em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.card-title a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-user-drag: none;
+}
+
+.card-title a:hover {
+    color: #2563eb;
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.card-price-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-discount {
+    direction: ltr;
+    background-color: #e04848;
+    color: white;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1.7;
+    padding: 0 7px;
+    border-radius: 5px;
+}
+
+.card-price-old {
+    color: #a3a9b2;
+    text-decoration: line-through;
+    font-size: .74rem;
+}
+
+.card-price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.card-price-value {
+    font-size: .98rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+.card-price-unit {
+    font-size: .72rem;
+    color: #8b929c;
+}
+
+/* دکمه‌ی سبد خرید (آیکون کیف) */
+.card-cart-form {
+    display: flex;
+}
+
+.card-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    color: var(--cart-color);
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .2s, transform .2s;
+}
+
+.card-cart:hover {
+    background-color: rgba(20, 184, 166, .12);
+    transform: translateY(-1px);
+}
+
+.card-cart-disabled {
+    color: #c4c9d0;
+    cursor: not-allowed;
+}
+
+.card-cart-disabled:hover {
+    background: none;
+    transform: none;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: #dc2626;
+    color: white;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, .4);
+    z-index: 2;
+}
+
+.price-row {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.price-old {
+    color: #b3b3b3;
+    text-decoration: line-through;
+    font-size: .85rem;
+}
+
+.price-row .price {
+    margin: 0;
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* ===========================
+   PRODUCT PAGE
+=========================== */
+
+.product-card {
+    position: relative;
+    background-color: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.description {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.specifications {
+    list-style: none;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.specifications li {
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   PRICE
+=========================== */
+
+.price {
+    color: gray;
+    margin: 15px 0;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform .3s, opacity .3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+/* ===========================
+   ABOUT PAGE
+=========================== */
+
+.about-hero {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 60px 20px 20px;
+}
+
+.about-eyebrow {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: #7c3aed;
+    margin-bottom: 12px;
+}
+
+.about-hero h2 {
+    font-size: 2rem;
+    color: #1e1e2f;
+    line-height: 1.35;
+    margin-bottom: 16px;
+}
+
+.about-lead {
+    color: gray;
+    line-height: 1.7;
+}
+
+.about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 50px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-label {
+    font-size: .8rem;
+    color: gray;
+    margin-top: 6px;
+}
+
+.about-values {
+    padding: 30px 40px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #1e1e2f;
+    margin-bottom: 30px;
+}
+
+.values-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.value-card {
+    background-color: white;
+    width: 100%;
+    max-width: 260px;
+    padding: 28px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+.value-icon {
+    font-size: 1.8rem;
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.value-card h4 {
+    color: #1e1e2f;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.value-card p {
+    font-size: .85rem;
+    color: gray;
+    line-height: 1.6;
+}
+
+.about-cta {
+    text-align: center;
+    background-color: #1e1e2f;
+    color: white;
+    padding: 60px 20px;
+}
+
+.about-cta h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.about-cta p {
+    color: #cfcfe0;
+    margin-bottom: 22px;
+    font-size: .92rem;
+}
+
+/* ===========================
+   CONTACT PAGE
+=========================== */
+
+.contact-hero {
+    text-align: center;
+    padding: 50px 20px 10px;
+}
+
+.contact-hero h2 {
+    font-size: 1.9rem;
+    color: #1e1e2f;
+    margin-bottom: 10px;
+}
+
+.contact-hero p {
+    color: gray;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.contact-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    flex: 2;
+    min-width: 280px;
+    background-color: white;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+    margin: 14px 0 6px;
+}
+
+.contact-form label:first-child {
+    margin-top: 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: .92rem;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+.contact-form .btn {
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: .92rem;
+}
+
+.form-note {
+    margin-top: 14px;
+    font-size: .78rem;
+    color: gray;
+    text-align: center;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 240px;
+    background-color: #1e1e2f;
+    color: #cfcfe0;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+}
+
+.contact-info h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.contact-info-list {
+    list-style: none;
+}
+
+.contact-info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.contact-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.contact-info-list strong {
+    display: block;
+    color: white;
+    font-size: .85rem;
+    margin-bottom: 3px;
+}
+
+.contact-info-list p {
+    font-size: .85rem;
+    line-height: 1.4;
+}
+
+.contact-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background-color .3s, transform .3s;
+}
+
+.contact-social a:hover {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 700px) {
+
+    .contact-container {
+        padding: 24px 20px;
+    }
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.footer {
+    background-color: #1e1e2f;
+    color: #cfcfe0;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 40px 30px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column h4 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.footer-column p {
+    line-height: 1.6;
+    font-size: .92rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #cfcfe0;
+    text-decoration: none;
+    font-size: .92rem;
+    transition: color .3s;
+}
+
+.footer-links a:hover {
+    color: #7c3aed;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    transition: background-color .3s, transform .3s;
+}
+
+.footer-social a:hover {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 18px 20px;
+    font-size: .85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9b9bb5;
+}
+
+@media (max-width: 600px) {
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+}
+
+/* ===========================
+   ADMIN PANEL
+=========================== */
+
+.admin-login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.admin-login-form {
+    background-color: white;
+    padding: 36px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-login-form h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #1e1e2f;
+}
+
+.admin-login-form label,
+.admin-form label {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+    margin: 14px 0 6px;
+}
+
+.admin-login-form label:first-of-type,
+.admin-form label:first-of-type {
+    margin-top: 0;
+}
+
+.admin-login-form input,
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: .92rem;
+    resize: vertical;
+}
+
+.admin-login-form input:focus,
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+.admin-login-form button {
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.admin-error {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: .85rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.admin-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    width: 100%;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.admin-topbar h1 {
+    font-size: 1.4rem;
+    color: #1e1e2f;
+}
+
+.admin-topbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-logout-btn {
+    background: #1e1e2f;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 14px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+    font-size: .88rem;
+}
+
+.admin-table th {
+    background-color: #1e1e2f;
+    color: white;
+    font-size: .82rem;
+}
+
+.admin-thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.admin-actions a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .85rem;
+}
+
+.admin-delete-link {
+    color: #dc2626 !important;
+}
+
+.admin-form {
+    background-color: white;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+    display: flex;
+    flex-direction: column;
+    max-width: 560px;
+}
+
+.admin-cancel-btn {
+    background: #e5e7eb;
+    color: #333;
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+/* ===========================
+   CART & ORDERS
+=========================== */
+
+.cart-summary {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+.add-to-cart-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.add-to-cart-form input {
+    width: 70px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    font-family: inherit;
+}
+
+.add-to-cart-form .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.order-box {
+    background-color: white;
+    padding: 20px 24px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+    margin-bottom: 16px;
+}
+
+.order-items {
+    margin: 10px 0;
+    padding-right: 20px;
+}
+
+
+/* ===========================
+   ORDER STATUS
+=========================== */
+
+.order-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-done {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.order-actions {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+}
+
+
+/* ===========================
+   ACCOUNT PANEL
+=========================== */
+
+.account-success {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: .85rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.account-divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 20px 0 10px;
+}
+
+.account-hint {
+    font-size: .8rem;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.account-link {
+    display: inline-block;
+    text-align: center;
+    margin-top: 14px;
+}
+
+
+/* ===========================
+   HEADER SEARCH
+=========================== */
+
+.search-form {
+    flex: 1;                /* بین لوگو و آیکون‌ها کشیده می‌شه */
+    display: flex;
+    align-items: center;
+    background-color: #f4f4f4;
+    border-radius: 30px;
+    padding: 5px 6px 5px 16px;
+    gap: 6px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: .85rem;
+}
+
+.search-form button {
+    border: none;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-empty {
+    padding: 0 40px;
+    color: gray;
+}
+
+
+
+/* ===========================
+   PRODUCT DETAIL PAGE (NEW)
+=========================== */
+
+.product-page {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.product-gallery {
+    flex: 1;
+    min-width: 280px;
+}
+
+.product-gallery-main {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.product-gallery-main img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+
+.product-gallery-thumbs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.product-thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: .7;
+    transition: all .2s;
+}
+
+.product-thumb:hover {
+    opacity: 1;
+}
+
+.product-thumb.active {
+    border-color: #7c3aed;
+    opacity: 1;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 280px;
+    position: relative;
+}
+
+.product-info h1 {
+    font-size: 1.5rem;
+    color: #1e1e2f;
+    margin: 10px 0 14px;
+    line-height: 1.4;
+}
+
+.product-price-row {
+    justify-content: flex-start;
+    margin: 0 0 10px;
+}
+
+.product-stock {
+    font-size: .85rem;
+    color: #15803d;
+    margin-bottom: 20px;
+}
+
+.product-info .add-to-cart-form {
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.product-back-btn {
+    display: inline-block;
+}
+
+.product-details {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+}
+
+.product-details-box {
+    flex: 1;
+    min-width: 280px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+    padding: 26px 28px;
+}
+
+.product-details-box h2 {
+    font-size: 1.1rem;
+    color: #1e1e2f;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f4f4f4;
+}
+
+.product-details-box .description {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+
+    .product-page,
+    .product-details {
+        padding: 0 20px;
+    }
+
+}
+
+
+/* ===========================
+   HOMEPAGE SECTIONS
+=========================== */
+
+/* پس‌زمینه‌ی فروشگاه (صفحه اصلی و جستجو): آبی خیلی روشن، تا باکس ردیف‌ها از زمینه جدا دیده بشه */
+body.shop-page {
+    background-color: #f2f5f9;
+    background-image: linear-gradient(180deg, #dce8f4 0, #eaf1f8 380px, #f2f5f9 100%);
+    background-repeat: no-repeat;
+}
+
+/* عنوان ردیف: سمت راست، با یه خط محو که تا لبه‌ی چپ کشیده می‌شه */
+.home-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    padding: 0 40px;
+    margin: 34px 0 12px;
+    scroll-margin-top: 90px;
+}
+
+.home-section-title::after {
+    content: '';
+    order: 2;
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, #b9c6d6, transparent);
+}
+
+/* باکس دور هر ردیف: سفید نیمه‌شفاف با گوشه‌ی گرد؛ کارت‌ها داخلش بدون باکس هستن */
+.home-section-box,
+.shop-page main > .products-container,
+.shop-content .products-container {
+    background-color: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 22px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+    margin: 0 40px;
+}
+
+.home-section-box {
+    padding: 10px 14px 8px;
+}
+
+/* ردیف قابل اسکرول افقی، با کشیدن موس یا swipe روی موبایل */
+.home-section-box .products-container {
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 0 0 8px;
+    overflow-x: auto;
+    cursor: grab;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.home-section-box .products-container.dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+/* حدود ۴ کارت و نیم توی دید می‌مونه، تا مشخص باشه ردیف اسکرول می‌شه */
+.home-section-box .card {
+    flex: 0 0 clamp(200px, 21vw, 268px);
+    width: clamp(200px, 21vw, 268px);
+}
+
+/* نتایج دسته‌بندی و جستجو: شبکه‌ی کارت‌ها توی یه باکس مثل ردیف‌ها */
+.shop-page main > .products-container,
+.shop-content .products-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 6px;
+    padding: 14px;
+}
+
+/* باکس خالی (مثلاً دسته‌ای که محصول نداره) نشون داده نشه */
+.shop-page main > .products-container:not(:has(.card)):not(:has(.search-empty)) {
+    display: none;
+}
+
+.shop-page main > .products-container .search-empty,
+.shop-content .products-container .search-empty {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+
+    .home-section-title {
+        padding: 0 20px;
+    }
+
+    .home-section-box,
+    .shop-page main > .products-container,
+    .shop-content .products-container {
+        margin: 0 20px;
+        border-radius: 18px;
+    }
+
+    .shop-page main > .products-container,
+    .shop-content .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px;
+    }
+
+    .card {
+        padding: 14px 12px 12px;
+    }
+
+    .card-image {
+        height: 150px;
+    }
+
+    .card-footer {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .card-price-value {
+        font-size: .88rem;
+    }
+
+    .card-price-unit {
+        font-size: .66rem;
+    }
+
+    .card-cart {
+        padding: 4px;
+    }
+
+    .card-cart svg {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+.home-section-box .products-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.home-section-box .products-container::-webkit-scrollbar-thumb {
+    background-color: #d5dfeb;
+    border-radius: 10px;
+}
+
+
+/* ===========================
+   ADMIN FILTER
+=========================== */
+
+.admin-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.admin-filter-form label {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.admin-filter-form select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: .88rem;
+    background-color: white;
+}
+
+.admin-filter-clear {
+    font-size: .82rem;
+    color: #dc2626;
+    text-decoration: none;
+}
+
+.admin-filter-clear:hover {
+    text-decoration: underline;
+}
+
+
+/* ===========================
+   ADMIN IMAGE UPLOAD
+=========================== */
+
+.admin-form input[type="file"] {
+    padding: 9px 12px;
+    background-color: #fafafa;
+    cursor: pointer;
+}
+
+.admin-form-label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+    margin: 14px 0 6px;
+}
+
+.admin-current-image {
+    width: 100px;
+    height: 100px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-bottom: 4px;
+}
+
+.admin-gallery-edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.admin-form .admin-gallery-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: .78rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.admin-gallery-item img {
+    width: 72px;
+    height: 72px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.admin-gallery-item input[type="checkbox"] {
+    padding: 0;
+    margin-left: 4px;
+}
+
+.admin-images-box {
+    border: 1px solid #ececf4;
+    border-radius: 12px;
+    background-color: #fcfcfe;
+    padding: 6px 16px 16px;
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-images-title {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    margin: 12px 0 2px;
+}
+
+
+/* ===========================
+   CARD BORDER (اختیاری)
+   برای برگشت به کارت‌های بدون بوردر، کل همین بلوک تا انتهای فایل رو پاک کن
+=========================== */
+
+.card {
+    background-color: white;
+    border: 1px solid #e3e9f1;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.card:hover {
+    background-color: white;
+    border-color: #b9dcd8;
+    box-shadow: 0 8px 22px rgba(40, 70, 110, .10);
+}
+
+/* باکس ردیف: فاصله‌ی بیشتر از بالا و پایین و بین کارت‌ها، تا بوردرها نچسبن به لبه‌ها */
+.home-section-box {
+    padding: 18px 18px 12px;
+}
+
+.home-section-box .products-container {
+    gap: 12px;
+    padding: 0 0 10px;
+}
+
+.shop-page main > .products-container,
+.shop-content .products-container {
+    gap: 12px;
+    padding: 18px;
+}
+
+@media (max-width: 640px) {
+
+    .home-section-box {
+        padding: 12px 12px 6px;
+    }
+
+    .home-section-box .products-container {
+        gap: 8px;
+    }
+
+    .shop-page main > .products-container,
+    .shop-content .products-container {
+        gap: 8px;
+        padding: 10px;
+    }
+
+}
+
+
+/* ===========================
+   SHOP LISTING PAGE (products.php) + لینک «مشاهده بیشتر» ردیف‌ها
+=========================== */
+
+.home-section-title > span {
+    order: 1;
+}
+
+.home-section-more {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #0f9d8f;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-section-more:hover {
+    color: #0b7a6f;
+}
+
+.home-section-more svg {
+    transition: transform .2s;
+}
+
+.home-section-more:hover svg {
+    transform: translateX(-3px);
+}
+
+.shop-breadcrumb {
+    padding: 18px 40px 4px;
+    font-size: .78rem;
+    line-height: 1.6;
+    color: #8b929c;
+}
+
+.shop-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.shop-breadcrumb a:hover {
+    color: #0f9d8f;
+}
+
+.shop-breadcrumb-sep {
+    margin: 0 6px;
+}
+
+.shop-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0 40px 40px;
+}
+
+.shop-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.shop-title {
+    margin: 8px 4px 14px;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #1e1e2f;
+}
+
+/* ---------- ستون فیلتر ---------- */
+
+.shop-filters {
+    flex: 0 0 270px;
+    width: 270px;
+    position: sticky;
+    top: 140px;
+    padding: 6px 18px 10px;
+    background-color: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 20px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+}
+
+.filters-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.filters-head h2 {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+.filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #5b6470;
+    background: white;
+    border: 1px solid #dfe6ee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.filters-toggle:hover {
+    background-color: #f1f5f9;
+}
+
+.filters-toggle svg {
+    transform: rotate(-90deg);
+    transition: transform .2s;
+}
+
+.shop-filters.is-collapsed .filters-toggle svg {
+    transform: rotate(90deg);
+}
+
+.shop-filters.is-collapsed .filters-body {
+    display: none;
+}
+
+.filters-body {
+    padding-bottom: 8px;
+}
+
+.filters-clear {
+    display: block;
+    margin-bottom: 14px;
+    padding: 9px 12px;
+    text-align: center;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #3a3f47;
+    text-decoration: none;
+    background-color: #f6f8fb;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+    transition: border-color .2s, color .2s;
+}
+
+.filters-clear.is-idle {
+    color: #a3a9b2;
+}
+
+.filters-clear:hover {
+    color: #0f8f83;
+    border-color: #14b8a6;
+}
+
+.filter-group {
+    padding: 14px 0;
+    border-top: 1px solid #edf1f6;
+}
+
+.filter-group-title {
+    margin-bottom: 10px;
+    font-size: .88rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+/* سوییچ‌ها */
+.filter-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: .84rem;
+    color: #3a3f47;
+    cursor: pointer;
+}
+
+.filter-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-switch-ui {
+    position: relative;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 22px;
+    direction: ltr;
+    background-color: #cfd8e3;
+    border-radius: 22px;
+    transition: background-color .2s;
+}
+
+.filter-switch-ui::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: transform .2s;
+}
+
+.filter-switch input:checked + .filter-switch-ui {
+    background-color: #14b8a6;
+}
+
+.filter-switch input:checked + .filter-switch-ui::after {
+    transform: translateX(16px);
+}
+
+.filter-switch input:focus-visible + .filter-switch-ui {
+    outline: 2px solid #14b8a6;
+    outline-offset: 2px;
+}
+
+/* فیلتر قیمت */
+.price-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    font-size: .82rem;
+    color: #8b929c;
+    background-color: #f6f8fb;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+}
+
+.price-field:focus-within {
+    background-color: white;
+    border-color: #14b8a6;
+}
+
+.price-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 0;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    text-align: center;
+    direction: ltr;
+    background: transparent;
+    border: 0;
+    outline: none;
+}
+
+.price-field em {
+    font-style: normal;
+    font-size: .72rem;
+}
+
+/* اسلایدر دو‌دسته: دو range روی هم، فقط خود دسته‌ها کلیک می‌گیرن */
+.price-slider {
+    position: relative;
+    height: 24px;
+    margin: 16px 12px 4px;
+    direction: ltr;
+}
+
+.price-slider-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    background-color: #dfe6ee;
+    border-radius: 4px;
+}
+
+.price-slider-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: #14b8a6;
+    border-radius: 4px;
+}
+
+.price-slider input[type="range"] {
+    position: absolute;
+    left: -9px;
+    top: 0;
+    width: calc(100% + 18px);
+    height: 24px;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.price-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 24px;
+    background: transparent;
+}
+
+.price-slider input[type="range"]::-moz-range-track {
+    height: 24px;
+    background: transparent;
+}
+
+.price-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    background-color: white;
+    border: 3px solid #14b8a6;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    cursor: grab;
+}
+
+.price-slider input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border: 3px solid #14b8a6;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    cursor: grab;
+}
+
+.filters-apply {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-weight: 600;
+    color: white;
+    background-color: #14b8a6;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* ---------- نوار مرتب‌سازی ---------- */
+
+.shop-sortbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    font-size: .84rem;
+    line-height: 1.6;
+    background-color: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 18px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+}
+
+.sort-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #5b6470;
+    white-space: nowrap;
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sort-option {
+    padding: 4px 14px;
+    color: #5b6470;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.sort-option:hover {
+    color: #0f8f83;
+}
+
+.sort-option.active {
+    font-weight: 700;
+    color: #0f8f83;
+    background-color: #effaf8;
+    border-color: #14b8a6;
+}
+
+.sort-count {
+    margin-right: auto;
+    font-weight: 600;
+    color: #5b6470;
+    white-space: nowrap;
+}
+
+/* ---------- کارت‌ها و صفحه‌بندی ---------- */
+
+.shop-content .products-container {
+    margin: 0;
+}
+
+.search-empty a {
+    margin-right: 8px;
+    color: #0f8f83;
+}
+
+.shop-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 22px;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    font-size: .85rem;
+    color: #3a3f47;
+    text-decoration: none;
+    background-color: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+    transition: border-color .2s, color .2s;
+}
+
+.page-link:hover {
+    color: #0f8f83;
+    border-color: #14b8a6;
+}
+
+.page-link.active {
+    font-weight: 700;
+    color: white;
+    background-color: #14b8a6;
+    border-color: #14b8a6;
+}
+
+.page-gap {
+    color: #a3a9b2;
+}
+
+/* ---------- ریسپانسیو: ۴ ستون -> ۳ -> ۲ ---------- */
+
+@media (max-width: 1280px) {
+
+    .shop-page main > .products-container,
+    .shop-content .products-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .shop-filters {
+        flex-basis: 240px;
+        width: 240px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .shop-breadcrumb {
+        padding: 14px 20px 4px;
+    }
+
+    .shop-layout {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 20px 30px;
+    }
+
+    .shop-filters {
+        position: static;
+        flex: none;
+        width: auto;
+    }
+
+    .shop-title {
+        font-size: 1.3rem;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .shop-page main > .products-container,
+    .shop-content .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .shop-sortbar {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 10px 14px;
+    }
+
+    .sort-options {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+}
+
+
+/* ===========================
+   STORE PAGES: هم‌شکل شدن بقیه‌ی صفحه‌ها با صفحه‌ی اصلی
+   (about, contact, cart, account, my-orders, login, register, checkout, product)
+   همه زیر .shop-page هستن، پس پنل ادمین که از همین فایل CSS استفاده می‌کنه تغییر نمی‌کنه
+=========================== */
+
+/* سطح باکس‌ها: همون سفید نیمه‌شفاف، گوشه‌ی گرد و سایه‌ی نرم باکس ردیف‌های صفحه اصلی */
+.shop-page .value-card,
+.shop-page .contact-form,
+.shop-page .admin-login-form,
+.shop-page .admin-form,
+.shop-page .admin-table,
+.shop-page .order-box,
+.shop-page .product-gallery-main,
+.shop-page .product-details-box {
+    background-color: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 22px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+}
+
+.shop-page .value-card {
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.shop-page .value-card:hover {
+    border-color: #e4dcff;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, .14);
+}
+
+/* جدول (سبد خرید و ...): هدر روشن به‌جای نوار تیره */
+.shop-page .admin-table th {
+    background-color: #eef3f8;
+    color: #3a3f47;
+    border-bottom: 1px solid #e3e9f1;
+}
+
+.shop-page .admin-table td {
+    border-bottom: 1px solid #edf1f6;
+}
+
+.shop-page .admin-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* فیلدهای فرم: همون بوردر کم‌رنگ و گوشه‌ی گرد کارت‌ها و فیلترها */
+.shop-page .contact-form input,
+.shop-page .contact-form textarea,
+.shop-page .admin-login-form input,
+.shop-page .admin-form input,
+.shop-page .admin-form select,
+.shop-page .admin-form textarea,
+.shop-page .add-to-cart-form input {
+    background-color: white;
+    border: 1px solid #dfe6ee;
+    border-radius: 12px;
+}
+
+.shop-page .contact-form input:focus,
+.shop-page .contact-form textarea:focus,
+.shop-page .admin-login-form input:focus,
+.shop-page .admin-form input:focus,
+.shop-page .admin-form select:focus,
+.shop-page .admin-form textarea:focus,
+.shop-page .add-to-cart-form input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, .12);
+}
+
+.shop-page .product-details-box h2 {
+    border-bottom-color: #edf1f6;
+}
+
+.shop-page .product-thumb {
+    border-radius: 10px;
+}
+
+.shop-page .contact-info {
+    border-radius: 22px;
+}
+
+/* عنوان صفحه‌هایی که تو .admin-wrapper هستن (سبد خرید، سفارش‌ها، پنل کاربری، جستجو): هم‌اندازه‌ی عنوان صفحه‌ی محصولات */
+.shop-page .admin-wrapper > h1 {
+    margin-bottom: 14px;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #1e1e2f;
+}
+
+.shop-page .admin-wrapper > p {
+    margin-bottom: 14px;
+}
+
+/* لینک‌های داخل فرم‌ها (مثلاً «ثبت‌نام کن» و «ورود») به‌جای آبی پیش‌فرض مرورگر */
+.shop-page .form-note a,
+.shop-page .account-link a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.shop-page .form-note a:hover,
+.shop-page .account-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===========================
+   ADMIN PANEL (body.admin-page)
+   پس‌زمینه و باکس‌ها هم‌شکل سایت؛ نوار بالای تیره و هدر تیره‌ی جدول‌ها نشونه‌ی «پنل مدیریت» هستن
+=========================== */
+
+body.admin-page {
+    background-color: #f2f5f9;
+    background-image: linear-gradient(180deg, #dce8f4 0, #eaf1f8 380px, #f2f5f9 100%);
+    background-repeat: no-repeat;
+}
+
+.admin-page .admin-wrapper {
+    max-width: 1100px;
+}
+
+.admin-page .admin-wrapper > h1 {
+    margin-bottom: 14px;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #1e1e2f;
+}
+
+.admin-page .admin-topbar h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.admin-section-heading {
+    margin: 30px 0 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+/* سطح باکس‌ها: همون سفید نیمه‌شفاف و سایه‌ی نرم صفحه‌های فروشگاه */
+.admin-page .admin-login-form,
+.admin-page .admin-form,
+.admin-page .admin-table,
+.admin-page .order-box,
+.admin-page .admin-panel,
+.admin-page .admin-stat,
+.admin-page .admin-toolbar,
+.admin-page .admin-empty-box {
+    background-color: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 22px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+}
+
+.admin-page .admin-table td {
+    border-bottom: 1px solid #edf1f6;
+}
+
+.admin-page .admin-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-page .admin-login-form input,
+.admin-page .admin-form input,
+.admin-page .admin-form select,
+.admin-page .admin-form textarea {
+    background-color: white;
+    border: 1px solid #dfe6ee;
+    border-radius: 12px;
+}
+
+.admin-page .admin-login-form input:focus,
+.admin-page .admin-form input:focus,
+.admin-page .admin-form select:focus,
+.admin-page .admin-form textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, .12);
+}
+
+.admin-page .admin-login-form .form-note a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ---------- نوار بالا ---------- */
+
+.admin-nav {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: #1e1e2f;
+    box-shadow: 0 2px 12px rgba(20, 20, 40, .25);
+}
+
+.admin-nav-inner {
+    display: flex;
+    flex-wrap: wrap;           /* ردیف بالا: لوگو و دکمه‌ها | ردیف پایین: لینک‌های منو */
+    align-items: center;
+    gap: 0 18px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.admin-brand {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+    font-size: .95rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.admin-brand-tag {
+    padding: 2px 9px;
+    font-size: .68rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    border-radius: 999px;
+}
+
+.admin-nav-links {
+    order: 3;
+    display: flex;
+    align-items: center;
+    flex: 0 0 100%;            /* لینک‌ها یه ردیف کامل زیر لوگو می‌گیرن */
+    flex-wrap: wrap;           /* اگه جا نشدن، میان ردیف بعدی (مخفی نمی‌شن) */
+    gap: 4px;
+    padding: 7px 0 9px;
+    border-top: 1px solid rgba(255, 255, 255, .09);
+}
+
+.admin-nav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.admin-nav-actions {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto; /* دکمه‌ها می‌رن سمت چپ، هم‌ردیف لوگو */
+}
+
+.admin-nav-link {
+    padding: 8px 14px;
+    font-size: .85rem;
+    color: #cfcfe0;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 10px;
+    transition: background-color .2s, color .2s;
+}
+
+.admin-nav-link:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, .08);
+}
+
+.admin-nav-link.active {
+    font-weight: 700;
+    color: white;
+    background-color: rgba(255, 255, 255, .14);
+}
+
+.admin-nav-logout {
+    color: #fca5a5;
+}
+
+.admin-nav-count {
+    display: inline-block;
+    min-width: 18px;
+    margin-right: 6px;
+    padding: 0 6px;
+    font-size: .7rem;
+    line-height: 18px;
+    text-align: center;
+    color: white;
+    background-color: #e04848;
+    border-radius: 999px;
+}
+
+/* ---------- پیام‌های موفقیت / خطا ---------- */
+
+.admin-flash-area {
+    width: 100%;
+    max-width: 1100px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+}
+
+.admin-flash {
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    font-size: .88rem;
+    line-height: 1.8;
+    border: 1px solid;
+    border-radius: 14px;
+}
+
+.admin-flash-success {
+    color: #047857;
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.admin-flash-error {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* ---------- نوار ابزار (جستجو و فیلتر) و تب‌ها ---------- */
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+}
+
+.admin-toolbar input[type="search"],
+.admin-toolbar select {
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: .86rem;
+    background-color: white;
+    border: 1px solid #dfe6ee;
+    border-radius: 12px;
+}
+
+.admin-toolbar input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.admin-toolbar input:focus,
+.admin-toolbar select:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+.admin-toolbar .btn {
+    padding: 8px 18px;
+    font-size: .85rem;
+    border: 0;
+    cursor: pointer;
+}
+
+.admin-toolbar-count {
+    margin-right: auto;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #5b6470;
+    white-space: nowrap;
+}
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.admin-tab {
+    padding: 6px 14px;
+    font-size: .85rem;
+    color: #5b6470;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.admin-tab small {
+    margin-right: 4px;
+    font-size: .72rem;
+    color: #8b929c;
+}
+
+.admin-tab:hover {
+    color: #7c3aed;
+}
+
+.admin-tab.active {
+    font-weight: 700;
+    color: #6d28d9;
+    background-color: #f5f0ff;
+    border-color: #7c3aed;
+}
+
+.admin-empty-box {
+    padding: 28px;
+    text-align: center;
+    color: #8b929c;
+}
+
+/* ---------- بج موجودی و قیمت ---------- */
+
+.stock-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: .76rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-radius: 999px;
+}
+
+.stock-ok {
+    color: #15803d;
+    background-color: #e8f7ef;
+}
+
+.stock-low {
+    color: #b45309;
+    background-color: #fff4e0;
+}
+
+.stock-out {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+.admin-old-price {
+    display: block;
+    font-size: .74rem;
+    color: #a3a9b2;
+    text-decoration: line-through;
+}
+
+/* ---------- دکمه‌های عملیات که با POST کار می‌کنن ولی شبیه لینک هستن ---------- */
+
+.admin-inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.admin-inline-form button {
+    padding: 0;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.admin-inline-form .admin-link-btn {
+    color: #2563eb;
+}
+
+.admin-inline-form button:hover {
+    text-decoration: underline;
+}
+
+.admin-actions {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ---------- داشبورد ---------- */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.admin-stat {
+    --accent: #2563eb;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px 20px 16px;
+    overflow: hidden;
+}
+
+.admin-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--accent);
+}
+
+.admin-stat.is-blue   { --accent: #2563eb; }
+.admin-stat.is-amber  { --accent: #f59e0b; }
+.admin-stat.is-purple { --accent: #7c3aed; }
+.admin-stat.is-teal   { --accent: #14b8a6; }
+
+.admin-stat-label {
+    font-size: .8rem;
+    color: #8b929c;
+}
+
+.admin-stat-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #1e1e2f;
+}
+
+.admin-stat-sub {
+    font-size: .75rem;
+    color: #8b929c;
+}
+
+.admin-stat-sub a,
+.admin-mini-list a,
+.admin-panel-head a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.admin-stat-sub a:hover,
+.admin-mini-list a:hover,
+.admin-panel-head a:hover {
+    text-decoration: underline;
+}
+
+.admin-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.admin-panel {
+    padding: 18px 20px;
+}
+
+.admin-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.admin-panel-head h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+.admin-panel-head a {
+    font-size: .8rem;
+}
+
+.admin-mini-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-mini-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: .86rem;
+    border-top: 1px solid #edf1f6;
+}
+
+.admin-mini-list li:first-child {
+    border-top: 0;
+}
+
+.admin-mini-main {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-mini-meta {
+    font-size: .78rem;
+    color: #8b929c;
+    white-space: nowrap;
+}
+
+.admin-empty {
+    padding: 10px 0;
+    font-size: .85rem;
+    color: #8b929c;
+}
+
+/* ---------- ریسپانسیو ---------- */
+
+@media (max-width: 760px) {
+
+    .admin-nav-inner {
+        gap: 0 10px;
+        padding: 0 14px;
+    }
+
+    .admin-nav-links {
+        gap: 2px;
+    }
+
+    .admin-nav-links .admin-nav-link {
+        padding: 7px 10px;
+    }
+
+    .admin-nav-actions .admin-nav-link {
+        padding: 7px 8px;
+        font-size: .8rem;
+    }
+
+    /* روی موبایل برچسب «پنل مدیریت» مخفی می‌شه تا لوگو و دکمه‌ها توی یه ردیف جا بشن */
+    .admin-brand-tag {
+        display: none;
+    }
+
+    .admin-dash-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .admin-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .admin-page .admin-wrapper {
+        padding: 24px 14px;
+    }
+
+}
+
+/* ---------- صفحه‌ی پاکسازی عکس‌های بدون استفاده (ادمین) ---------- */
+
+.admin-orphan-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 18px;
+}
+
+.admin-orphan-item {
+    width: 96px;
+    margin: 0;
+    text-align: center;
+}
+
+.admin-orphan-item img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    background-color: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+}
+
+.admin-orphan-item figcaption {
+    margin-top: 4px;
+    font-size: .72rem;
+    color: #8b929c;
+}
+
+
+/* ===========================
+   رنگ‌های محصول
+=========================== */
+
+/* المان‌هایی که با attribute «hidden» پنهان می‌شن (قیمت قبلی، نشان تخفیف، فرم سبد) */
+.product-info [hidden],
+.product-gallery [hidden] {
+    display: none !important;
+}
+
+.product-note {
+    margin: 0 0 10px;
+    padding: 8px 14px;
+    font-size: .85rem;
+    color: #92400e;
+    background-color: #fff7e6;
+    border: 1px solid #fde1b0;
+    border-radius: 12px;
+}
+
+.product-colors {
+    margin: 14px 0 6px;
+}
+
+.product-colors-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .88rem;
+    color: #5b6470;
+}
+
+.product-colors-label strong {
+    color: #1e1e2f;
+}
+
+.product-color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 12px;
+    font-size: .85rem;
+    background-color: white;
+    border: 1.5px solid #dfe6ee;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+
+.color-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.color-swatch,
+.color-dot {
+    display: inline-block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background-color: var(--swatch, #cccccc);
+    border: 1px solid rgba(0, 0, 0, .18);
+    border-radius: 50%;
+}
+
+.color-dot {
+    width: 14px;
+    height: 14px;
+}
+
+.color-option:hover {
+    border-color: #b9c6d6;
+}
+
+.color-option:has(input:checked) {
+    font-weight: 700;
+    background-color: #effaf8;
+    border-color: #14b8a6;
+}
+
+.color-option input:checked ~ .color-swatch {
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #14b8a6;
+}
+
+.color-option input:focus-visible ~ .color-swatch {
+    outline: 2px solid #14b8a6;
+    outline-offset: 3px;
+}
+
+.color-option.is-soldout {
+    opacity: .55;
+}
+
+.color-option.is-soldout .color-name {
+    text-decoration: line-through;
+}
+
+.cart-color {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: .8rem;
+    color: #5b6470;
+}
+
+/* ---------- فرم رنگ‌ها توی پنل ادمین ---------- */
+
+/* فرم افزودن/ویرایش محصول: عریض‌تر از فرم‌های ساده، تا فیلدهای هر رنگ کنار هم جا بشن */
+.admin-form.admin-form-wide {
+    max-width: 780px;
+}
+
+[data-hide-with-colors][hidden] {
+    display: none !important;
+}
+
+.admin-colors-box {
+    margin-top: 22px;
+    padding: 4px 16px 16px;
+    background-color: #fcfcfe;
+    border: 1px solid #ececf4;
+    border-radius: 12px;
+}
+
+.admin-colors-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 4px;
+}
+
+.admin-colors-head .admin-images-title {
+    margin: 0;
+}
+
+.admin-color-add-btn {
+    padding: 7px 16px;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #6d28d9;
+    background-color: #f5f0ff;
+    border: 1.5px solid #d8c8ff;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+}
+
+.admin-color-add-btn:hover {
+    background-color: #ece3ff;
+    border-color: #7c3aed;
+}
+
+.admin-color-block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 14px 16px 16px;
+    background-color: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+    transition: opacity .2s, background-color .2s;
+}
+
+/* رنگی که تیک «حذف» خورده، کم‌رنگ و قرمزتر می‌شه */
+.admin-color-block:has(.admin-color-remove input:checked) {
+    opacity: .6;
+    background-color: #fff5f5;
+    border-color: #fecaca;
+}
+
+.admin-color-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-color-dot {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    background-color: var(--swatch, #000000);
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 50%;
+}
+
+.admin-color-title {
+    font-size: .92rem;
+    color: #1e1e2f;
+}
+
+.admin-color-remove,
+.admin-color-remove-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 0 0;
+    padding: 4px 12px;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.admin-color-remove:hover,
+.admin-color-remove-btn:hover {
+    background-color: #fee2e2;
+}
+
+.admin-color-remove input {
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+/* فیلدهای هر رنگ: ۶ ستون؛ ردیف اول نام (۴) و نمونه رنگ (۲)، ردیف دوم قیمت، قیمت قبلی و موجودی (هرکدوم ۲) */
+.admin-color-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-color-block .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    grid-column: span 2;
+}
+
+.admin-color-block .admin-field > span {
+    font-size: .8rem;
+    font-weight: 600;
+    color: #5b6470;
+}
+
+.admin-color-block .admin-field-name {
+    grid-column: span 4;
+}
+
+.admin-color-block .admin-field input {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-color-block input[type="color"] {
+    height: 46px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+/* عکس‌های فعلی هر رنگ */
+.admin-color-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-color-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #5b6470;
+    cursor: pointer;
+}
+
+.admin-color-image img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+}
+
+.admin-color-image input {
+    width: auto;
+    padding: 0;
+    margin: 0 0 0 4px;
+}
+
+@media (max-width: 640px) {
+
+    .admin-color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-color-block .admin-field,
+    .admin-color-block .admin-field-name {
+        grid-column: span 2;
+    }
+
+}
+
+
+/* ===========================
+   ADMIN: فرم جمع‌وجور افزودن/ویرایش محصول
+   فیلدها به‌جای یه ستون بلند، توی یه شبکه‌ی ۶ ستونه کنار هم قرار می‌گیرن
+=========================== */
+
+.admin-form.admin-form-compact {
+    max-width: 860px;
+    padding: 22px 24px;
+}
+
+.admin-form-compact .admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.admin-form-compact .admin-col-2 { grid-column: span 2; }
+.admin-form-compact .admin-col-3 { grid-column: span 3; }
+.admin-form-compact .admin-col-4 { grid-column: span 4; }
+.admin-form-compact .admin-col-6 { grid-column: span 6; }
+
+/* قیمت / قیمت قبلی / موجودی: سه تا کنار هم */
+.admin-form-compact .admin-form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.admin-form-compact .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.admin-form-compact .admin-field > label {
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #5b6470;
+}
+
+.admin-form-compact input,
+.admin-form-compact select,
+.admin-form-compact textarea {
+    padding: 9px 12px;
+    font-size: .88rem;
+}
+
+.admin-form-compact .admin-field input,
+.admin-form-compact .admin-field select,
+.admin-form-compact .admin-field textarea {
+    width: 100%;
+}
+
+/* باکس رنگ‌ها و تصاویر: بدون فاصله‌ی اضافه‌ی بالا (فاصله رو خود شبکه می‌ده) */
+.admin-form-compact .admin-colors-box,
+.admin-form-compact .admin-images-box {
+    margin-top: 0;
+    padding: 2px 14px 12px;
+}
+
+.admin-form-compact .admin-images-title {
+    margin: 8px 0 8px;
+}
+
+.admin-form-compact .admin-colors-head {
+    margin: 6px 0 2px;
+}
+
+.admin-form-compact .account-hint {
+    margin: 8px 0 0;
+}
+
+/* تصاویر: عکس اصلی و گالری دو ستونه */
+.admin-form-compact .admin-images-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+}
+
+.admin-form-compact .admin-images-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-form-compact .admin-form-label {
+    margin: 0;
+}
+
+.admin-form-compact .admin-main-image-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.admin-form-compact .admin-main-image-row .admin-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-form-compact .admin-current-image {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    margin: 0;
+}
+
+.admin-form-compact .admin-gallery-edit {
+    gap: 8px;
+    margin: 0;
+}
+
+.admin-form-compact .admin-gallery-item img {
+    width: 56px;
+    height: 56px;
+}
+
+/* بلوک هر رنگ: فشرده‌تر */
+.admin-form-compact .admin-color-block {
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 14px 12px;
+}
+
+.admin-form-compact .admin-color-block input[type="color"] {
+    height: 38px;
+}
+
+.admin-form-compact .admin-color-files {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.admin-form-compact .admin-color-upload {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.admin-form-compact .admin-color-image img {
+    width: 48px;
+    height: 48px;
+}
+
+/* دکمه‌ها کنار هم، نه زیر هم */
+.admin-form-compact .admin-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.admin-form-compact .admin-form-actions .btn {
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 28px;
+}
+
+/* فیلدهای هر رنگ توی یه ردیف: نام (۳) | نمونه رنگ (۱) | قیمت (۲) | قیمت قبلی (۲) | موجودی (۲) */
+@media (min-width: 641px) {
+
+    .admin-form-compact .admin-color-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-form-compact .admin-color-block .admin-field {
+        grid-column: span 2;
+    }
+
+    .admin-form-compact .admin-color-block .admin-field-name {
+        grid-column: span 3;
+    }
+
+    .admin-form-compact .admin-color-block .admin-field-hex {
+        grid-column: span 1;
+    }
+
+}
+
+/* موبایل: همه‌چیز تک‌ستونه */
+@media (max-width: 700px) {
+
+    .admin-form.admin-form-compact {
+        padding: 16px;
+    }
+
+    .admin-form-compact .admin-form-grid,
+    .admin-form-compact .admin-form-row,
+    .admin-form-compact .admin-images-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-compact .admin-col-2,
+    .admin-form-compact .admin-col-3,
+    .admin-form-compact .admin-col-4,
+    .admin-form-compact .admin-col-6 {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ===========================
+   CART: تغییر تعداد و حذف (فرم POST)
+=========================== */
+
+.cart-qty-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.cart-qty-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #e2e2f0;
+    border-radius: 9px;
+    background-color: white;
+    color: #7c3aed;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.cart-qty-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-color: transparent;
+    color: white;
+}
+
+.cart-qty-btn:disabled {
+    color: #c3c3d1;
+    cursor: not-allowed;
+}
+
+.cart-qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-stock-note {
+    display: block;
+    margin-top: 6px;
+    font-size: .75rem;
+    color: #dc2626;
+}
+
+/* دکمه‌ی «حذف» سبد، ظاهرش مثل لینک */
+.cart-remove-form {
+    margin: 0;
+}
+
+.cart-remove-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ===========================
+   ADMIN: پیام‌های تماس با ما
+=========================== */
+
+.admin-page .order-box.message-unread {
+    border-color: #c4b5fd;
+    background: #faf8ff;
+}
+
+.message-body {
+    line-height: 1.9;
+    margin: 10px 0 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ===========================
+   PRODUCT DETAIL PAGE (pdp)
+   گالری (راست) | اطلاعات (وسط) | کارت خرید (چپ، sticky) ، و مشخصات زیر گالری و اطلاعات
+=========================== */
+
+.pdp-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* المان‌هایی که با attribute «hidden» پنهان می‌شن (ردیف تخفیف، فرم سبد، عکس‌های کوچیک) */
+.pdp [hidden] {
+    display: none !important;
+}
+
+.pdp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) 340px;
+    grid-template-areas:
+        "gallery info buy"
+        "specs   specs buy";
+    gap: 20px;
+    padding: 12px 40px 60px;
+}
+
+.pdp-card {
+    background-color: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 22px;
+    box-shadow: 0 2px 16px rgba(40, 70, 110, .07);
+}
+
+.pdp-gallery { grid-area: gallery; padding: 20px; }
+.pdp-info    { grid-area: info;    padding: 26px 28px; }
+.pdp-specs   { grid-area: specs;   padding: 0 28px 22px; align-self: start; }
+
+.pdp-buy {
+    grid-area: buy;
+    align-self: start;
+    position: sticky;
+    top: 140px;               /* زیر هدر sticky */
+    padding: 22px;
+}
+
+/* ---- گالری ---- */
+.pdp-main-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    max-height: 460px;
+    margin: 0 auto 16px;
+}
+
+.pdp-main-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.pdp-thumbs {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    overflow-x: auto;
+}
+
+.pdp-thumb {
+    flex: none;
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+    object-fit: contain;
+    background-color: white;
+    border: 2px solid #e6ebf2;
+    border-radius: 14px;
+    cursor: pointer;
+    opacity: .75;
+    transition: border-color .2s, opacity .2s;
+}
+
+.pdp-thumb:hover {
+    opacity: 1;
+}
+
+.pdp-thumb.active {
+    border-color: #14b8a6;
+    opacity: 1;
+}
+
+/* ---- اطلاعات ---- */
+.pdp-info h1 {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #1e1e2f;
+    margin: 0 0 12px;
+}
+
+.pdp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0 0 18px;
+    padding-bottom: 16px;
+    font-size: .8rem;
+    color: #8b929c;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.pdp-meta a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pdp-meta a:hover {
+    color: #0f9d8f;
+}
+
+.pdp-description {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 2.1;
+    color: #4b5563;
+}
+
+/* ---- کارت خرید ---- */
+.pdp-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .85rem;
+    color: #5b6470;
+}
+
+.pdp-label strong {
+    color: #1e1e2f;
+}
+
+.pdp-colors {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.pdp-price-box {
+    margin-bottom: 8px;
+}
+
+.pdp-price-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.pdp-discount {
+    padding: 2px 9px;
+    font-size: .78rem;
+    font-weight: 700;
+    color: white;
+    background-color: #dc2626;
+    border-radius: 20px;
+}
+
+.pdp-price-old {
+    font-size: .85rem;
+    color: #a0a7b1;
+    text-decoration: line-through;
+}
+
+.pdp-price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.pdp-price-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1e1e2f;
+}
+
+.pdp-price-unit {
+    font-size: .8rem;
+    color: #8b929c;
+}
+
+.pdp-stock {
+    margin: 0 0 16px;
+    font-size: .82rem;
+    color: #15803d;
+}
+
+.pdp-stock.is-low {
+    color: #b45309;
+}
+
+.pdp-stock.is-out {
+    color: #dc2626;
+}
+
+.pdp-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    color: white;
+    background-color: #14b8a6;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color .2s, transform .2s;
+}
+
+.pdp-cart-btn:hover {
+    background-color: #0f9d8f;
+    transform: translateY(-1px);
+}
+
+/* ---- مشخصات ---- */
+.pdp-tabs {
+    display: flex;
+    margin: 0 -28px 18px;
+    padding: 0 28px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.pdp-tab {
+    margin-bottom: -1px;
+    padding: 18px 4px 14px;
+    font-size: .92rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    border-bottom: 3px solid #14b8a6;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+}
+
+.spec-table th,
+.spec-table td {
+    padding: 14px 12px;
+    line-height: 1.9;
+    text-align: right;
+    vertical-align: top;
+    border-top: 1px solid #edf1f6;
+}
+
+.spec-table tr:first-child th,
+.spec-table tr:first-child td {
+    border-top: 0;
+}
+
+.spec-table th {
+    width: 32%;
+    font-weight: 700;
+    color: #1e1e2f;
+}
+
+.spec-table td {
+    color: #5b6470;
+}
+
+.spec-table tr:nth-child(even) {
+    background-color: #f7f9fc;
+}
+
+/* خطی از مشخصات که «نام: مقدار» نبوده، تمام‌عرض نشون داده می‌شه */
+.spec-table .spec-text-row td {
+    font-weight: 700;
+    color: #1e1e2f;
+    background-color: #eef3f8;
+}
+
+/* ---- عرض متوسط: کارت خرید می‌ره زیر گالری و اطلاعات ---- */
+@media (max-width: 1100px) {
+
+    .pdp {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "gallery info"
+            "buy     buy"
+            "specs   specs";
+    }
+
+    .pdp-buy {
+        position: static;
+    }
+
+}
+
+/* ---- موبایل: همه‌چیز تک‌ستونه ---- */
+@media (max-width: 700px) {
+
+    .pdp {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "gallery"
+            "info"
+            "buy"
+            "specs";
+        gap: 14px;
+        padding: 8px 16px 40px;
+    }
+
+    .pdp-info {
+        padding: 20px;
+    }
+
+    .pdp-specs {
+        padding: 0 16px 14px;
+    }
+
+    .pdp-tabs {
+        margin: 0 -16px 10px;
+        padding: 0 16px;
+    }
+
+    .spec-table th {
+        width: 40%;
+    }
+
+}
+
+
+/* ===========================
+   ADMIN: جدول مشخصات فنی توی فرم محصول
+=========================== */
+
+.admin-specs-box {
+    padding: 4px 14px 14px;
+    background-color: #fcfdff;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+}
+
+.admin-specs-table {
+    width: 100%;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+
+.admin-specs-table th {
+    padding: 0 4px 6px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: #5b6470;
+    text-align: right;
+}
+
+.admin-specs-table td {
+    padding: 3px 4px;
+}
+
+.admin-specs-table td:first-child {
+    width: 34%;
+}
+
+.admin-specs-table td:last-child {
+    width: 44px;
+}
+
+.admin-form-compact .admin-specs-table input {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-spec-remove {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.admin-spec-remove:hover {
+    background-color: #fecaca;
+}
+
+
+/* ===========================
+   MEGA MENU: منوی دسته‌بندی زیرشاخه‌دار هدر
+   راست: دسته‌های اصلی | چپ: زیرشاخه‌های دسته‌ی انتخاب‌شده (ستون‌ستون، تو در تو)
+=========================== */
+
+/* دکمه‌ی «دسته‌بندی» حالا button هست؛ ظاهرش مثل قبل */
+button.category-dropdown-trigger {
+    font-family: inherit;
+    line-height: inherit;
+}
+
+.category-dropdown.open .category-dropdown-trigger {
+    border-color: #7c3aed;
+    color: #7c3aed;
+}
+
+.mega-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    display: flex;
+    width: min(980px, calc(100vw - 48px));
+    min-height: 330px;
+    max-height: min(72vh, 560px);
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(20, 30, 60, .22);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .2s, transform .2s;
+    z-index: 60;
+}
+
+.category-dropdown:hover .mega-menu,
+.category-dropdown.open .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* ستون راست: دسته‌های اصلی */
+.mega-roots {
+    flex: none;
+    width: 240px;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+    background-color: #f7f9fc;
+    border-left: 1px solid #edf1f6;
+    overflow-y: auto;
+}
+
+.mega-root {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-right: 3px solid transparent;
+    transition: background-color .15s;
+}
+
+.mega-root a {
+    flex: 1;
+    padding: 11px 22px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #33334a;
+    text-decoration: none;
+}
+
+.mega-root.active {
+    background-color: white;
+    border-right-color: #7c3aed;
+}
+
+.mega-root.active a {
+    color: #7c3aed;
+}
+
+.mega-root-all {
+    margin-bottom: 6px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.mega-chevron {
+    padding-left: 18px;
+    color: #9aa3af;
+    font-size: 1.1rem;
+}
+
+/* پنل زیرشاخه‌ها */
+.mega-panes {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 28px 24px;
+    overflow-y: auto;
+}
+
+.mega-pane {
+    display: none;
+}
+
+.mega-pane.active {
+    display: block;
+}
+
+.mega-all {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: .88rem;
+    font-weight: 700;
+    color: #7c3aed;
+    text-decoration: none;
+}
+
+.mega-all:hover {
+    text-decoration: underline;
+}
+
+.mega-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 22px 28px;
+}
+
+.mega-col-title {
+    display: block;
+    margin-bottom: 8px;
+    padding-right: 10px;
+    border-right: 3px solid #7c3aed;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #1e1e2f;
+    text-decoration: none;
+}
+
+.mega-col-title:hover {
+    color: #7c3aed;
+}
+
+.mega-sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mega-sublist li {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.mega-sublist a {
+    display: block;
+    padding: 3px 0;
+    font-size: .82rem;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color .15s;
+}
+
+.mega-sublist a:hover {
+    color: #7c3aed;
+}
+
+/* سطح‌های عمیق‌تر: کمی تورفتگی و رنگ کم‌رنگ‌تر */
+.mega-sublist .mega-sublist {
+    padding-right: 14px;
+}
+
+.mega-sublist .mega-sublist a {
+    font-size: .78rem;
+    color: #8b929c;
+}
+
+.mega-menu .is-current {
+    color: #7c3aed;
+    font-weight: 700;
+}
+
+/* موبایل: منو تمام‌عرضِ هدر؛ دسته‌های اصلی به‌صورت دکمه‌ی کنار هم، زیرشاخه‌ها زیرشون */
+@media (max-width: 768px) {
+
+    .header-bottom {
+        position: relative;
+    }
+
+    .category-dropdown {
+        position: static;
+    }
+
+    .mega-menu {
+        left: 0;
+        right: 0;
+        width: auto;
+        flex-direction: column;
+        max-height: 72vh;
+        overflow-y: auto;
+    }
+
+    .mega-roots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: auto;
+        padding: 14px;
+        border-left: 0;
+        border-bottom: 1px solid #edf1f6;
+        overflow: visible;
+    }
+
+    .mega-root,
+    .mega-root.active {
+        border: 1px solid #e2e2f0;
+        border-radius: 20px;
+    }
+
+    .mega-root.active {
+        border-color: #7c3aed;
+    }
+
+    .mega-root a {
+        padding: 7px 16px;
+        font-size: .85rem;
+    }
+
+    .mega-chevron {
+        display: none;
+    }
+
+    .mega-root-all {
+        margin: 0;
+        border-bottom: 1px solid #e2e2f0;
+    }
+
+    .mega-panes {
+        padding: 16px;
+        overflow: visible;
+    }
+
+    .mega-columns {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 18px;
+    }
+
+}
+
+
+/* ===========================
+   دسته‌بندی‌های زیرشاخه‌دار: چیپ زیرمجموعه‌ها (فروشگاه) + جدول و فرم ادمین
+=========================== */
+
+.shop-subcats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.shop-subcat {
+    padding: 6px 16px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #33334a;
+    text-decoration: none;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    transition: color .2s, border-color .2s, background-color .2s;
+}
+
+.shop-subcat:hover {
+    color: #7c3aed;
+    border-color: #c4b5fd;
+    background-color: #faf8ff;
+}
+
+/* جدول دسته‌ها: اسم زیرشاخه‌ها به اندازه‌ی عمقشون تورفتگی داره */
+.admin-cat-name {
+    display: inline-block;
+    padding-right: calc(var(--depth, 0) * 26px);
+}
+
+.admin-cat-branch {
+    margin-left: 4px;
+    color: #b0b7c3;
+}
+
+.admin-form-compact .admin-field-check input {
+    width: auto;
+}
+
+.admin-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+#add-category {
+    margin-top: 20px;
+    margin-bottom: 24px;
+}
+
+/* نوار انتقال گروهی دسته‌ها + ستون تیک جدول */
+.admin-check-col {
+    width: 44px;
+    text-align: center;
+}
+
+.admin-bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 16px;
+    padding: 14px 18px;
+    font-size: .88rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, .92);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(30, 30, 60, .06);
+}
+
+.admin-bulk-bar select {
+    flex: 1;
+    min-width: 220px;
+    max-width: 380px;
+    margin: 0;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 500;
+    background-color: white;
+    border: 1px solid #e2e2f0;
+    border-radius: 12px;
+}
+
+.admin-bulk-bar .btn {
+    margin: 0;
+    padding: 9px 24px;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+/* ===========================
+   ADMIN: صفحه‌ی دسته‌بندی‌ها (هر سطح یه جدول، با مسیر بالای صفحه)
+=========================== */
+
+.admin-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    font-size: .88rem;
+    color: #5b6470;
+}
+
+.admin-breadcrumb a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.admin-breadcrumb-sep {
+    color: #b0b7c3;
+}
+
+.admin-level-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin: 26px 0 12px;
+    font-size: 1.1rem;
+    color: #1e1e2f;
+}
+
+.admin-level-title small {
+    font-size: .8rem;
+    font-weight: 500;
+    color: #8b929c;
+}
+
+.admin-name-link {
+    font-weight: 700;
+    color: #1e1e2f;
+    text-decoration: none;
+}
+
+.admin-name-link:hover {
+    color: #7c3aed;
+}
+
+.admin-name-arrow {
+    color: #b0b7c3;
+}
+
+.admin-count-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #6d28d9;
+    background-color: #f1edff;
+    border-radius: 20px;
+}
+
+.admin-count-products {
+    color: #0f766e;
+    background-color: #ccfbf1;
+}
+
+.admin-count-muted {
+    margin-right: 6px;
+    font-size: .78rem;
+    color: #8b929c;
+}
+
+
+/* ===========================
+   HEADER COMPACT: هدر اصلی با اسکرول می‌ره؛ هدر کوچک‌تر بعد از رد شدنش از بالا میاد پایین (فقط دسکتاپ)
+   راست: لوگو، دسته‌بندی، لینک‌ها | چپ: حساب کاربری و سبد خرید
+   کلاس‌های is-compact و is-returning رو جاوااسکریپت توی header.php اضافه/حذف می‌کنه
+=========================== */
+
+/* هدر اصلی دیگه چسبیده به بالا نیست و با صفحه اسکرول می‌شه */
+.header {
+    position: relative;
+    top: auto;
+}
+
+@keyframes header-slide-down {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes header-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* برگشت به هدر اصلی: ظاهر شدن آروم */
+.header.is-returning {
+    animation: header-fade-in .6s ease both;
+}
+
+@media (min-width: 769px) {
+
+    .header.is-compact {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        height: 64px;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, .14);
+        animation: header-slide-down .55s cubic-bezier(.22, .8, .3, 1) both;
+    }
+
+    /* دو ردیف قبلی باز می‌شن و آیتم‌هاشون کنار هم توی یک ردیف قرار می‌گیرن */
+    .header.is-compact .header-top,
+    .header.is-compact .header-bottom {
+        display: contents;
+    }
+
+    .header.is-compact .search-form {
+        display: none;
+    }
+
+    .header.is-compact .logo {
+        order: 1;
+        font-size: 1.4rem;
+    }
+
+    .header.is-compact .category-dropdown {
+        order: 2;
+        position: static;          /* منوی بزرگ نسبت به خود هدر تراز بشه، نه دکمه */
+    }
+
+    .header.is-compact .header-links {
+        order: 3;
+    }
+
+    .header.is-compact .header-icons {
+        order: 4;
+        margin-inline-start: auto; /* آیکون‌ها می‌رن سمت چپ */
+    }
+
+    /* منوی بزرگ زیر هدر باز بشه و از لبه‌ی راست هدر شروع بشه */
+    .header.is-compact .mega-menu {
+        right: 40px;
+        margin-top: 0;
+    }
+
+    .header.is-compact .category-dropdown::after {
+        display: none;
+    }
+
+    /* پل نامرئی زیر دکمه، تا موس وسط راه از روی دکمه به منو، منو رو نبنده */
+    .header.is-compact .category-dropdown-trigger {
+        position: relative;
+    }
+
+    .header.is-compact .category-dropdown-trigger::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header.is-compact,
+    .header.is-returning {
+        animation: none;
+    }
+}
+
+
+/* ===========================
+   REVIEWS: دیدگاه و امتیاز کاربران روی صفحه محصول
+=========================== */
+
+.review-stars {
+    color: #f5a623;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.pdp-rating {
+    margin: -6px 0 16px;
+    font-size: .88rem;
+}
+
+.pdp-rating a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pdp-rating a:hover {
+    color: #0f9d8f;
+}
+
+.pdp-rating small {
+    color: gray;
+}
+
+.pdp-reviews-wrap {
+    padding: 0 40px 60px;
+    margin-top: -36px;
+}
+
+.pdp-reviews {
+    padding: 24px 28px 28px;
+}
+
+.pdp-reviews h2 {
+    margin: 0 0 18px;
+    font-size: 1.15rem;
+}
+
+.pdp-reviews h2 small {
+    margin-right: 10px;
+    font-size: .78rem;
+    font-weight: 400;
+    color: gray;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 560px;
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.review-form label {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.review-form select,
+.review-form textarea {
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: .9rem;
+    border: 1px solid #d5dde6;
+    border-radius: 12px;
+    background: white;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form .btn {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+.review-form .form-note {
+    margin: 4px 0 0;
+    text-align: right;
+}
+
+.review-notice {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    font-size: .88rem;
+    border-radius: 12px;
+}
+
+.review-notice-success {
+    color: #166534;
+    background: #ecfdf3;
+    border: 1px solid #b7ebc9;
+}
+
+.review-notice-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fbcaca;
+}
+
+.review-login-note,
+.review-empty {
+    margin: 0 0 18px;
+    font-size: .9rem;
+    color: #555;
+}
+
+.review-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 6px;
+    font-size: .88rem;
+}
+
+.review-head small {
+    color: gray;
+}
+
+.review-buyer {
+    padding: 2px 9px;
+    font-size: .72rem;
+    color: #0f766e;
+    background: #e6f6f4;
+    border-radius: 999px;
+}
+
+.review-item p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.9;
+}
+
+@media (max-width: 700px) {
+
+    .pdp-reviews-wrap {
+        padding: 0 16px 40px;
+        margin-top: -20px;
+    }
+
+    .pdp-reviews {
+        padding: 18px 16px 22px;
+    }
+}
+
+
+/* ===========================
+   ADMIN NAV COMPACT: مثل هدر اصلی سایت؛ با اسکرول هدر کامل می‌ره و فقط لینک‌های منو نرم میاد پایین
+   کلاس‌های is-compact و is-returning رو اسکریپت پایین admin-nav.php اضافه/حذف می‌کنه
+=========================== */
+
+/* هدر پنل دیگه چسبیده به بالا نیست و با صفحه اسکرول می‌شه */
+.admin-nav {
+    position: relative;
+    top: auto;
+}
+
+@keyframes admin-nav-slide-down {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes admin-nav-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* برگشت به هدر کامل: ظاهر شدن آروم */
+.admin-nav.is-returning {
+    animation: admin-nav-fade-in .6s ease both;
+}
+
+/* حالت کوچک: فقط ردیف لینک‌ها، چسبیده به بالای صفحه */
+.admin-nav.is-compact {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 6px 20px rgba(20, 20, 40, .3);
+    animation: admin-nav-slide-down .5s cubic-bezier(.22, .8, .3, 1) both;
+}
+
+.admin-nav.is-compact .admin-brand {
+    display: none;
+}
+
+.admin-nav.is-compact .admin-nav-links {
+    border-top: none;
+    padding: 8px 0;
+}
+
+/* «رمز من» و «خروج» انتهای ردیف لینک‌ها می‌مونن؛ «مشاهده سایت» توی حالت کوچک لازم نیست */
+.admin-nav.is-compact .admin-nav-actions {
+    margin-inline-start: 0;
+}
+
+.admin-nav.is-compact .admin-nav-actions .admin-nav-link:first-child {
+    display: none;
+}
+
+@media (min-width: 761px) {
+
+    .admin-nav.is-compact .admin-nav-inner {
+        flex-wrap: nowrap;
+    }
+
+    .admin-nav.is-compact .admin-nav-links {
+        order: 1;
+        flex: 1 1 auto;
+    }
+
+    .admin-nav.is-compact .admin-nav-actions {
+        order: 2;
+    }
+}
+
+/* موبایل: لینک‌ها ردیف کامل رو می‌گیرن و «رمز من» و «خروج» زیرشون میان */
+@media (max-width: 760px) {
+
+    .admin-nav.is-compact .admin-nav-links {
+        padding: 6px 0 2px;
+    }
+
+    .admin-nav.is-compact .admin-nav-actions {
+        order: 4;
+        flex: 0 0 100%;
+        padding: 0 0 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-nav.is-compact,
+    .admin-nav.is-returning {
+        animation: none;
+    }
+}
+
+
+/* ===========================
+   WISHLIST: قلب علاقه‌مندی روی کارت محصول، صفحه‌ی محصول و هدر
+=========================== */
+
+.wish-form {
+    margin: 0;
+}
+
+.wish-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: #6b7280;
+    background: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background-color .2s, transform .2s;
+}
+
+.wish-btn:hover {
+    color: #ef4444;
+    border-color: #f5b5b5;
+    transform: scale(1.08);
+}
+
+.wish-btn.is-active {
+    color: #ef4444;
+    border-color: #f5b5b5;
+}
+
+.wish-btn.is-active svg {
+    fill: #ef4444;
+}
+
+.wish-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* روی کارت محصول: بالا سمت چپ، روی عکس */
+.card .wish-form {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+/* توی صفحه‌ی محصول: دکمه‌ی کامل زیر «افزودن به سبد خرید» */
+.wish-form-pdp {
+    margin-top: 10px;
+}
+
+.wish-btn-pdp {
+    width: 100%;
+    height: 46px;
+    gap: 8px;
+    font-family: inherit;
+    font-size: .92rem;
+    border-radius: 14px;
+}
+
+.wish-btn-pdp:hover {
+    transform: none;           /* دکمه‌ی بزرگ موقع هاور بزرگ نشه */
+}
+
+.wish-btn-pdp.is-active {
+    background: #fef2f2;
+}
+
+/* آیکون قلب هدر و عدد کنارش */
+.header-wish {
+    position: relative;
+}
+
+.wish-count {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+    background: #ef4444;
+    border-radius: 999px;
+}
+
+.wish-count[hidden] {
+    display: none;
+}
+
+
+/* ===========================
+   DISCOUNT: کد تخفیف توی سبد خرید و تسویه حساب
+=========================== */
+
+.cart-discount {
+    max-width: 520px;
+    margin: 18px 0 8px;
+}
+
+.cart-discount-form {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-discount-form input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: .92rem;
+    text-transform: uppercase;
+    border: 1px solid #d5dde6;
+    border-radius: 12px;
+    background: white;
+}
+
+.cart-discount-applied {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: .9rem;
+    color: #166534;
+    background: #ecfdf3;
+    border: 1px solid #b7ebc9;
+    border-radius: 12px;
+}
+
+.cart-summary-discount {
+    color: #166534;
+}
+
+.cart-summary-final {
+    font-weight: 700;
+}
+
+.cart-discount-applied .admin-link-btn {
+    margin-inline-start: auto;
+    padding: 0;
+    font: inherit;
+    font-size: .85rem;
+    color: #b91c1c;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+/* تعداد نتایج جستجو */
+.search-count {
+    margin: 6px 0 0;
+    font-size: .88rem;
+    color: #667085;
+}
+
+
+/* ===========================
+   NOT FOUND: صفحه‌ی ۴۰۴
+=========================== */
+
+.not-found {
+    max-width: 560px;
+    margin: 60px auto;
+    padding: 40px 28px;
+    text-align: center;
+    background: white;
+    border-radius: 24px;
+}
+
+.not-found .not-found-code {
+    margin: 0;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #14b8a6;
+}
+
+.not-found h1 {
+    margin: 8px 0 12px;
+    font-size: 1.3rem;
+}
+
+.not-found p {
+    margin: 0 0 6px;
+    color: #667085;
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+
+/* ===========================
+   ذره‌بین عکس محصول و ردیف محصولات مرتبط
+=========================== */
+
+.pdp-main-image {
+    position: relative;
+    cursor: zoom-in;
+}
+
+.pdp-lens {
+    position: absolute;
+    display: none;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+    background-color: white;
+    background-repeat: no-repeat;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, .3), 0 0 0 1px rgba(15, 23, 42, .12);
+    z-index: 5;
+}
+
+.pdp-related-wrap {
+    padding: 0 40px 28px;
+    margin-top: -36px;
+}
+
+.pdp-related-wrap + .pdp-reviews-wrap {
+    margin-top: 0;
+}
+
+.pdp-related {
+    padding: 22px 24px 24px;
+}
+
+.related-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.related-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.related-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.related-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #475467;
+    background: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+}
+
+.related-btn:hover {
+    color: #14b8a6;
+    border-color: #14b8a6;
+}
+
+.related-row {
+    display: flex;
+    gap: 14px;
+    padding: 4px 2px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.related-row::-webkit-scrollbar {
+    display: none;
+}
+
+.related-row .card {
+    flex: 0 0 clamp(200px, 20vw, 245px);
+    width: auto;
+    scroll-snap-align: start;
+}
+
+.card-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 3px 10px;
+    font-size: .72rem;
+    color: #b42318;
+    background: #fde7e4;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+
+    .pdp-related-wrap {
+        padding: 0 16px 24px;
+        margin-top: -20px;
+    }
+
+    .pdp-related {
+        padding: 18px 14px 20px;
+    }
+}
+
+
+/* وقتی با لینک (#reviews) به این بخش‌ها می‌ریم، هدر کوچیکِ چسبیده‌ی بالا روی عنوان نیفته */
+.pdp-related-wrap,
+.pdp-reviews-wrap {
+    scroll-margin-top: 90px;
+}
+
+
+/* ===========================
+   ABOUT PAGE (نسخه‌ی کامل‌تر: نحوه‌ی خرید، دسته‌بندی‌ها، ارتباط با ما)
+=========================== */
+
+.about-hero h1 {
+    margin-bottom: 16px;
+    font-size: 2rem;
+    line-height: 1.4;
+    color: #1e1e2f;
+}
+
+.about-hero {
+    max-width: 700px;
+}
+
+.value-card h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #1e1e2f;
+}
+
+.about-steps-wrap,
+.about-categories,
+.about-contact {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 40px 50px;
+}
+
+.about-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-steps li {
+    flex: 1 1 250px;
+    max-width: 310px;
+    padding: 24px 22px;
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 50%;
+}
+
+.about-steps h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: #1e1e2f;
+}
+
+.about-steps p {
+    margin: 0;
+    font-size: .85rem;
+    line-height: 1.7;
+    color: gray;
+}
+
+.about-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.about-category-list a {
+    padding: 9px 18px;
+    font-size: .9rem;
+    color: #1e1e2f;
+    text-decoration: none;
+    background: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 999px;
+    transition: color .2s, border-color .2s;
+}
+
+.about-category-list a:hover {
+    color: #14b8a6;
+    border-color: #14b8a6;
+}
+
+.about-contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.about-contact-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    font-size: .9rem;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .06);
+}
+
+.about-contact-list strong {
+    font-size: .78rem;
+    color: gray;
+    font-weight: 600;
+}
+
+.about-contact-list a {
+    color: #1e1e2f;
+    text-decoration: none;
+}
+
+.about-contact-list a:hover {
+    color: #14b8a6;
+}
+
+.about-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.about-social a {
+    padding: 8px 20px;
+    font-size: .88rem;
+    color: #1e1e2f;
+    text-decoration: none;
+    background: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 999px;
+}
+
+.about-social a:hover {
+    color: #14b8a6;
+    border-color: #14b8a6;
+}
+
+.about-cta h2 {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+}
+
+.about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+@media (max-width: 700px) {
+
+    .about-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-steps-wrap,
+    .about-categories,
+    .about-contact {
+        padding: 10px 16px 36px;
+    }
+}
+
+/* کارت‌های «چرا Varto Game»: توی دسکتاپ چهارتا کنار هم، توی صفحه‌ی کوچیک‌تر دوتا و یکی */
+.about-values .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.about-values .value-card {
+    max-width: none;
+}
+
+
+/* ===========================
+   مشخصات محصول: نمایش بیشتر / نمایش کمتر
+=========================== */
+
+.pdp-specs {
+    scroll-margin-top: 90px;
+}
+
+/* وقتی جدول جمع شده، فقط ۵ مشخصه‌ی اول دیده می‌شه */
+.spec-table.is-collapsed .spec-extra {
+    display: none;
+}
+
+@keyframes spec-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.spec-table.just-expanded .spec-extra {
+    animation: spec-fade-in .35s ease both;
+}
+
+.spec-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #0f9d8f;
+    background: none;
+    border: 0;
+    border-top: 1px solid #edf1f6;
+    cursor: pointer;
+    transition: color .2s, background-color .2s;
+}
+
+.spec-toggle::after {
+    content: '▾';
+    font-size: .8rem;
+    transition: transform .25s;
+}
+
+.spec-toggle.is-open::after {
+    transform: rotate(180deg);
+}
+
+.spec-toggle:hover {
+    color: #0b7a6f;
+    background-color: #f4fbfa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spec-table.just-expanded .spec-extra {
+        animation: none;
+    }
+}
+
+
+/* ===========================
+   PICKER: انتخاب محصول برای ردیف‌های صفحه اصلی (دسته‌بندی، جستجو، عکس)
+=========================== */
+
+.picker-form {
+    max-width: 100%;
+    padding: 24px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+}
+
+.picker-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.picker-filters select,
+.picker-filters input[type="search"] {
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: .9rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.picker-filters select {
+    flex: 1 1 240px;
+}
+
+.picker-filters input[type="search"] {
+    flex: 2 1 260px;
+}
+
+.picker-filters select:focus,
+.picker-filters input[type="search"]:focus {
+    outline: none;
+    border-color: #7c3aed;
+}
+
+.picker-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: .85rem;
+    color: #555;
+}
+
+.picker-tools {
+    display: flex;
+    gap: 14px;
+}
+
+.picker-list {
+    max-height: 440px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.picker-item {
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.picker-item:last-child {
+    border-bottom: none;
+}
+
+.picker-item[hidden] {
+    display: none;
+}
+
+.picker-item label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+
+.picker-item label:hover {
+    background-color: #f7f5ff;
+}
+
+.picker-item.is-checked label {
+    background-color: #efe9ff;
+}
+
+.picker-item input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    accent-color: #7c3aed;
+    cursor: pointer;
+}
+
+.picker-thumb {
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    background: #f4f6fa;
+    border-radius: 8px;
+}
+
+.picker-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .62rem;
+    color: #999;
+}
+
+.picker-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.picker-name {
+    font-size: .9rem;
+    font-weight: 600;
+    color: #1e1e2f;
+}
+
+.picker-info small {
+    font-size: .75rem;
+    color: #888;
+}
+
+.picker-empty {
+    margin: 14px 0 0;
+    padding: 14px;
+    text-align: center;
+    color: #777;
+    background: #f7f8fa;
+    border-radius: 10px;
+}
+
+.picker-submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #eef0f4;
+}
+
+.picker-submit label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.picker-submit input[type="number"] {
+    width: 130px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: .92rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.picker-submit small {
+    display: block;
+    max-width: 380px;
+    margin-top: 6px;
+    font-size: .75rem;
+    color: #888;
+}
+
+.picker-tools .admin-link-btn {
+    padding: 0;
+    font: inherit;
+    font-size: .82rem;
+    color: #7c3aed;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.picker-tools .admin-link-btn:hover {
+    color: #5b21b6;
+}
+
+/* ===========================
+   لوگوی تصویری سایت (هدر و فوتر)
+=========================== */
+
+.header .logo {
+    margin: 0;
+    line-height: 0;
+}
+
+.header .logo a {
+    display: block;
+}
+
+.header .logo img {
+    display: block;
+    height: 38px;
+    width: auto;
+}
+
+.footer-logo {
+    display: block;
+    height: 40px;
+    width: auto;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .header .logo img {
+        height: 30px;
+    }
+
+    .header.is-compact .logo img {
+        height: 26px;
+    }
+}
+
+.admin-brand-logo {
+    display: block;
+    height: 24px;
+    width: auto;
+}
+
+/* لوگو بالای فرم‌های ورود و ثبت‌نام (کاربر و ادمین) */
+.auth-logo {
+    display: block;
+    align-self: center;
+    height: 38px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto 22px;
+}
+
+/* ===========================
+   بنرهای تبلیغاتی صفحه اصلی
+=========================== */
+
+.home-banners {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px 40px 0;
+}
+
+/* بنر تمام‌عرض (هم‌عرض هدر)، با نسبت ۴٫۸ به ۱ (مثلاً ۱۹۲۰×۴۰۰) */
+.banner-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 24 / 5;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #e8edf5;
+    border: 1px solid rgba(124, 58, 237, .14);
+    box-shadow: 0 6px 22px rgba(40, 30, 90, .14);
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility .6s;
+}
+
+.banner-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.banner-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+a.banner-slide:hover img {
+    transform: scale(1.015);
+}
+
+/* نقطه‌های پایین بنر: یه قرص نیمه‌شفاف وسط پایین */
+.banner-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: rgba(15, 12, 40, .35);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.banner-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, .55);
+    cursor: pointer;
+    transition: width .25s, background-color .25s;
+}
+
+.banner-dot.is-active {
+    width: 22px;
+    background-color: #fff;
+}
+
+@media (max-width: 768px) {
+    .home-banners {
+        padding: 12px 12px 0;
+    }
+
+    .banner-slider {
+        aspect-ratio: 5 / 2;
+        border-radius: 12px;
+    }
+
+    .banner-dots {
+        bottom: 6px;
+        padding: 4px 8px;
+    }
+}
+
+.home-banners + .category-tiles {
+    margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-slide,
+    .banner-slide img {
+        transition: none;
+    }
+}
+
+/* پیش‌نمایش بنر توی پنل ادمین */
+.admin-banner-thumb {
+    width: 140px;
+    height: auto;
+    aspect-ratio: 24 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.admin-banner-preview {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-bottom: 4px;
+}

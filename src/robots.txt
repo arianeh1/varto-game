@@ -1,0 +1,13 @@
+# روی Apache و LiteSpeed این آدرس با .htaccess به robots.php وصل می‌شه (که آدرس نقشه‌ی سایت رو هم داره).
+# اگه سرور rewrite نداشته باشه (مثلاً Nginx)، همین فایل ثابت خونده می‌شه.
+# در اون حالت نقشه‌ی سایت رو (آدرس دامنه/sitemap.php) خودت توی Google Search Console ثبت کن.
+User-agent: *
+Disallow: /admin/
+Disallow: /cart.php
+Disallow: /checkout.php
+Disallow: /account.php
+Disallow: /my-orders.php
+Disallow: /favorites.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /search.php

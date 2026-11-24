@@ -1,0 +1,31 @@
+# جلوگیری از دسترسی مستقیم به فایل تنظیمات دیتابیس از مرورگر
+<FilesMatch "^(config|config\.local|config\.local\.example|session-start)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# هدرهای امنیتی ساده (اگه ماژول headers فعال نباشه، نادیده گرفته می‌شن)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# صفحه‌ی 404 سایت برای آدرس‌هایی که وجود ندارن + آدرس‌های robots.txt و sitemap.xml
+# (نیاز به ماژول rewrite داره؛ اگه فعال نباشه نادیده گرفته می‌شه و سایت مثل قبل کار می‌کنه)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !\.(ico|png|jpe?g|gif|webp|svg|css|js|map|woff2?|ttf)$ [NC]
+    RewriteRule ^ 404.php [L]
+</IfModule>
