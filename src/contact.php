@@ -160,8 +160,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="contact-social">
                     <a href="<?= htmlspecialchars($site_info['instagram']) ?>" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
-                    <a href="<?= htmlspecialchars($site_info['telegram']) ?>" aria-label="Telegram" target="_blank" rel="noopener">TG</a>
-                    <a href="<?= htmlspecialchars($site_info['whatsapp']) ?>" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a>
+                    <a href="#">TG</a>
+                    <a href="#">WA</a>
                 </div>
 
             </aside>

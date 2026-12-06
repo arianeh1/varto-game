@@ -6,8 +6,8 @@
             <p>فروشگاه معتبر قطعات کامپیوتر و لوازم جانبی گیمینگ، با بهترین قیمت‌ها.</p>
             <div class="footer-social">
                 <a href="<?= htmlspecialchars($site_info['instagram']) ?>" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
-                <a href="<?= htmlspecialchars($site_info['telegram']) ?>" aria-label="Telegram" target="_blank" rel="noopener">TG</a>
-                <a href="<?= htmlspecialchars($site_info['whatsapp']) ?>" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a>
+                <a href="#">TG</a>
+                <a href="#">WA</a>
             </div>
         </div>
         <div class="footer-column">

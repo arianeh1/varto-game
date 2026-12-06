@@ -75,7 +75,7 @@ $orders = array_reverse($orders);
 
                     <ul class="order-items">
                         <?php foreach ($items as $item): ?>
-                            <li><?= $item['product_name'] ?> × <?= $item['quantity'] ?> — <?= number_format($item['price'] * $item['quantity']) ?> تومان</li>
+                            <li><?= htmlspecialchars($item['product_name'], ENT_QUOTES, 'UTF-8') ?> × <?= (int) $item['quantity'] ?> — <?= number_format($item['price'] * $item['quantity']) ?> تومان</li>
                         <?php endforeach; ?>
                     </ul>
 
