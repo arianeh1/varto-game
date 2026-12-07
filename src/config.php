@@ -1,10 +1,10 @@
 <?php
 
 // تنظیمات اتصال به دیتابیس (مقادیر پیش‌فرض برای XAMPP روی کامپیوتر خودت)
-$host = 'localhost';
-$dbname = 'varto_game';
-$username = 'root';
-$password = '';
+$host = 'sql213.infinityfree.com';
+$dbname = 'if0_43636493_varto_game';
+$username = 'if0_43636493';
+$password = 'daBxzwMrNR';
 
 // روی هاست واقعی، مقادیر بالا رو اینجا تغییر نده؛ فایل config.local.php رو بساز
 // (نمونه‌اش: config.local.example.php). اگه این فایل وجود داشته باشه، مقادیر بالا رو جایگزین می‌کنه
